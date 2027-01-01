@@ -74,6 +74,14 @@ kbd{font:inherit;background:#fff2;border-radius:6px;padding:2px 8px}
 #eye{position:absolute;left:50%;top:22%;translate:-50% 0;width:220px;text-align:center;font-size:17px;background:#14162bd0;border-radius:12px;padding:8px 14px 16px}
 #eye i{position:absolute;left:14px;right:14px;bottom:7px;height:5px;border-radius:3px;background:var(--verm);transform-origin:left}
 #extras .btn{padding:8px 14px;font-size:13px;background:#dcd3ba}#extras .btn small{display:none}details summary{cursor:pointer;padding:6px 0;font-size:14px}
+#look{position:fixed;inset:0;touch-action:none}
+.tall #danger{top:var(--vt);bottom:auto;height:var(--vh)}.tall #mirror{top:calc(var(--vt) + 8px);width:36vw}
+.tall #tl{font-size:14px;left:14px;top:calc(10px + var(--st))}.tall #time{font-size:22px}.tall #miss{margin-left:10px}.tall #tl br:last-of-type{display:none}
+.tall #tr{flex-flow:row wrap;justify-content:flex-end;width:62vw;right:12px;top:calc(8px + var(--st));gap:5px 8px;font-size:14px}.tall #tr>div{width:100%;justify-content:flex-end}.tall #coin{margin-top:0}
+.tall #map{position:fixed;left:14px;top:calc(var(--vt) + var(--vh) + 12px);margin:0;width:124px;height:124px;background:#262a52;border-radius:12px}.tall #kine{position:fixed;right:14px;top:calc(var(--vt) + var(--vh) + 10px)}
+.tall #bars,.touch.tall #bars{left:154px;right:16px;width:auto;translate:0;bottom:auto;top:calc(var(--vt) + var(--vh) + 46px)}.tall #coin,.tall #shard{padding:4px 3px}
+.tall #eye{top:calc(var(--vt) + var(--vh)*.34)}.tall #msg{top:calc(var(--vt) + var(--vh)*.3);font-size:clamp(22px,5.6vw,44px)}
+.touch.tall #stick{height:calc(100% - var(--vt) - var(--vh))}.touch.tall #te{bottom:calc(132px + var(--sb))}
 #touch{position:fixed;inset:0;pointer-events:none;display:none}
 .touch #touch.on{display:block}.touch #keys{display:none}.touch #bars{width:30vw}
 #stick{position:absolute;left:0;bottom:0;width:48%;height:65%;pointer-events:auto}
@@ -83,7 +91,7 @@ kbd{font:inherit;background:#fff2;border-radius:6px;padding:2px 8px}
 #tj{width:96px;height:96px;right:calc(24px + var(--sr));bottom:calc(30px + var(--sb))}#td{width:76px;height:76px;right:calc(130px + var(--sr));bottom:calc(24px + var(--sb))}#te{width:72px;height:72px;right:calc(36px + var(--sr));bottom:calc(140px + var(--sb))}
 #touch button:active,#td.on{background:var(--verm)}
 #thelp{display:none;font-size:14px}.touch #thelp{display:block}
-@media(min-width:700px) and (min-height:600px){.touch #stick i{width:160px;height:160px;left:calc(56px + var(--sl));bottom:calc(64px + var(--sb))}.touch #stick i:after{inset:44px}
+@media(min-width:700px) and (min-height:600px){.tall #map{width:164px;height:164px;left:24px}.tall #bars,.touch.tall #bars{left:240px;right:30px}.touch.tall #te{bottom:210px}.touch #stick i{width:160px;height:160px;left:calc(56px + var(--sl));bottom:calc(64px + var(--sb))}.touch #stick i:after{inset:44px}
 .touch #tj{width:124px;height:124px;right:44px;bottom:60px;font-size:17px}.touch #td{width:98px;height:98px;right:184px;bottom:52px;font-size:16px}.touch #te{width:96px;height:96px;right:58px;bottom:202px;font-size:16px}}
 @media(max-width:640px){#mirror{width:44vw;top:calc(70px + var(--st))}#map{width:84px;height:84px}#coin{margin-top:92px}#eye{top:33%}#msg{top:42%}#tr{font-size:15px}#goods{grid-template-columns:1fr 1fr;gap:12px}#shop{justify-content:flex-start}#tl{font-size:13px;left:12px}#bars{bottom:calc(226px + var(--sb))}.touch #bars{width:56vw}#title{background:#14162ba8}}
 @media(max-height:560px){.panel{justify-content:flex-start;gap:10px;padding-left:calc(24px + var(--sl));padding-right:calc(24px + var(--sr))}h1{font-size:46px}#title p{font-size:14px;line-height:1.5}.btn{padding:8px 14px}
@@ -93,7 +101,7 @@ kbd{font:inherit;background:#fff2;border-radius:6px;padding:2px 8px}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
+<canvas id="c"></canvas><div id="look"></div>
 <div id="hud" hidden>
  <div id="danger"></div>
  <div id="mirror"><span id="gap"></span></div>
@@ -106,7 +114,7 @@ kbd{font:inherit;background:#fff2;border-radius:6px;padding:2px 8px}
 <div id="touch"><div id="stick"><i></i></div><button id="te">ぶき</button><button id="td">ダッシュ</button><button id="tj">ジャンプ</button></div>
 <section id="title" class="panel">
  <h1>ツキヅラ</h1>
- <p>つきが おちて、われて、かおに なった。<br>めいろの かどで、きみを まちぶせ している。<br>めが あうと おそってくる。つかまったら アウト!</p>
+ <p>つきが おちて、われて、かおに なった。<br>めいろの かどで、きみを まちぶせ している。<br>めが あうと おそってくる。つかまったら アウト!<br>ながい かいだんの うえが ゴールだ。</p>
  <div class="row" id="stages"></div>
  <div class="row"><button class="btn shopb">おみせ<small class="purse"></small></button><button class="btn" id="fs" hidden>ぜんがめん<small>おおきく ひょうじ</small></button></div>
  <details><summary>おまけ:はしる コース</summary><div class="row" id="extras"></div></details>
@@ -115,7 +123,7 @@ kbd{font:inherit;background:#fff2;border-radius:6px;padding:2px 8px}
  <span><kbd>Shift</kbd></span><span>ダッシュ(だんごで かいふく)</span><span><kbd>E</kbd></span><span>ぶきを つかう(クリックでも できる)。<kbd>R</kbd> で もちかえ</span><span><kbd>Q</kbd> <kbd>C</kbd></span><span>みまわす(マウス、<kbd>←</kbd> <kbd>→</kbd> でも できる)</span></div>
 </section>
 <section id="pause" class="panel" hidden><h2>ひとやすみ</h2><div class="row"><button class="btn go" id="pr">つづける</button><button class="btn shopb">おみせ</button><button class="btn" id="pq">タイトルへ</button></div></section>
-<section id="out" class="panel" hidden><h2>アウト!</h2><p>かおに つかまった。</p><p id="or"></p><div class="row"><button class="btn go" id="oa">もう1かい</button><button class="btn shopb">おみせ</button><button class="btn" id="oq">タイトルへ</button></div></section>
+<section id="out" class="panel" hidden><h2>アウト!</h2><p>かおに つかまった。</p><p id="or"></p><div class="row"><button class="btn go" id="oa">もう1かい</button><button class="btn" id="os">さいしょから</button><button class="btn shopb">おみせ</button><button class="btn" id="oq">タイトルへ</button></div></section>
 <section id="clear" class="panel" hidden><h2 id="ct"></h2><p id="cr"></p><div class="row"><button class="btn go" id="cn">つぎのステージ</button><button class="btn shopb">おみせ</button><button class="btn" id="ca">もう1かい</button><button class="btn" id="cq">タイトルへ</button></div></section>
 <section id="shop" class="panel" hidden><h2>おみせ</h2><p class="purse"></p><div id="goods"></div><button class="btn go" id="sx">もどる</button></section>
 <script>
@@ -155,22 +163,22 @@ const lam=(color,o={})=>new T.MeshLambertMaterial({color,...o});
 function paved(color,brick){ // 敷石もようを大きさに合わせて描く
  const m=lam(color);
  m.onBeforeCompile=s=>{
-  s.vertexShader='varying vec3 vL;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvL=position*vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));');
+  s.vertexShader='varying vec3 vL;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nmat4 mm=modelMatrix;\n#ifdef USE_INSTANCING\nmm=modelMatrix*instanceMatrix;\n#endif\nvL=position*vec3(length(mm[0].xyz),length(mm[1].xyz),length(mm[2].xyz));');
   s.fragmentShader='varying vec3 vL;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
   vec2 g=vL.xz/${brick.toFixed(2)};g.x+=.5*mod(floor(g.y),2.);vec2 f=abs(fract(g)-.5);
   float q=fract(sin(dot(floor(g),vec2(12.9,78.2)))*437.5);
   diffuseColor.rgb*=(.9+.16*q)*(1.-.25*smoothstep(.45,.49,max(f.x,f.y)));`)};
  return m}
-const G={box:new T.BoxGeometry(),sph:new T.SphereGeometry(1,20,14),cyl:new T.CylinderGeometry(1,1,1,16),roof:new T.ConeGeometry(.78,1,4).rotateY(PI/4)};
+const G={low:new T.IcosahedronGeometry(1,0),box:new T.BoxGeometry(),sph:new T.SphereGeometry(1,20,14),cyl:new T.CylinderGeometry(1,1,1,16),roof:new T.ConeGeometry(.78,1,4).rotateY(PI/4)};
 const glow=new T.MeshBasicMaterial({color:0xffa04d}), glowM=new T.MeshBasicMaterial({color:0xfff0b0}), wood=lam(0x6b3b2a), red=lam(0xe8492f), cream=lam(0xfff1cf), dark=lam(0x23213a);
 
 /* ---------- ステージ ---------- */
 const STAGES=[
- {name:'しょうじ やしき',sub:'かおは 2ひき。まずは めを そらす れんしゅう',sky:[0x0d0a24,0x3a2450],fog:0x1d1433,top:0x8d6f5a,side:0x4a3340,alt:0xd78b57,face:4.5,lv:0,sun:0xffd9a0,light:.8,maze:{N:6,need:3,foes:2,walk:0,wall:'shoji',fog:[16,66]}},
- {name:'はなの いけがき',sub:'かおは 2ひき。かどに きをつけて',sky:[0x1a3560,0xf0a08c],fog:0x8c6478,top:0xd9c6a0,side:0xa8806a,alt:0x7cc7c0,face:4.7,lv:1,sun:0xffe0b8,light:.9,maze:{N:7,need:4,foes:2,walk:0,wall:'hedge',fog:[18,70]}},
- {name:'なまこかべの くら',sub:'あるきまわる かおが いる',sky:[0x04121f,0x15485a],fog:0x0c2633,top:0x6f8288,side:0x2c4555,alt:0xe0a04a,face:5,lv:1,sun:0xc8ecff,light:.75,maze:{N:8,need:5,foes:3,walk:1,wall:'kura',fog:[15,62]}},
- {name:'ゆうやけぐもの ろうか',sub:'ひろくて よくみえる。だから みつかる',sky:[0x54347c,0xff9b86],fog:0xd98a90,top:0xffd9c2,side:0xb05f7c,alt:0x7cc7c0,face:5.2,lv:2,sun:0xffe2c0,light:1,maze:{N:9,need:5,foes:4,walk:1,wall:'cloud',fog:[20,80]}},
- {name:'つきの おなかの なか',sub:'いちばん おく。かおだらけ',sky:[0x07051a,0x2b2358],fog:0x16122f,top:0x8a84b8,side:0x3c3766,alt:0xc9b8ff,face:5.4,lv:2,sun:0xdcd4ff,light:.7,maze:{N:10,need:6,foes:5,walk:2,wall:'moon',fog:[15,60]}},
+ {name:'しょうじ やしき',sub:'かおは 3びき。まずは めを そらす れんしゅう',sky:[0x0d0a24,0x3a2450],fog:0x1d1433,top:0x8d6f5a,side:0x4a3340,alt:0xd78b57,face:4.5,lv:0,sun:0xffd9a0,light:.8,maze:{cols:7,band:5,bands:3,steps:40,foes:[1,1,1],walk:0,wall:'shoji',fog:[16,66]}},
+ {name:'はなの いけがき',sub:'かおは 4ひき。かどに きをつけて',sky:[0x1a3560,0xf0a08c],fog:0x8c6478,top:0xd9c6a0,side:0xa8806a,alt:0x7cc7c0,face:4.7,lv:1,sun:0xffe0b8,light:.9,maze:{cols:8,band:5,bands:3,steps:46,foes:[1,1,2],walk:0,wall:'hedge',fog:[18,70]}},
+ {name:'なまこかべの くら',sub:'あるきまわる かおが いる',sky:[0x04121f,0x15485a],fog:0x0c2633,top:0x6f8288,side:0x2c4555,alt:0xe0a04a,face:5,lv:1,sun:0xc8ecff,light:.75,maze:{cols:8,band:6,bands:4,steps:52,foes:[1,1,1,2],walk:1,wall:'kura',fog:[15,62]}},
+ {name:'ゆうやけぐもの ろうか',sub:'ひろくて よくみえる。だから みつかる',sky:[0x54347c,0xff9b86],fog:0xd98a90,top:0xffd9c2,side:0xb05f7c,alt:0x7cc7c0,face:5.2,lv:2,sun:0xffe2c0,light:1,maze:{cols:9,band:6,bands:4,steps:60,foes:[1,2,2,2],walk:2,wall:'cloud',fog:[20,80]}},
+ {name:'つきの おなかの なか',sub:'いちばん おく。かおだらけ',sky:[0x07051a,0x2b2358],fog:0x16122f,top:0x8a84b8,side:0x3c3766,alt:0xc9b8ff,face:5.4,lv:2,sun:0xdcd4ff,light:.7,maze:{cols:10,band:6,bands:5,steps:70,foes:[1,2,2,2,2],walk:3,wall:'moon',fog:[15,60]}},
  {extra:1,name:'ちょうちん どおり',sub:'まずは はしって、とんで',sky:[0x11183f,0x44508f],fog:0x3b4680,top:0xb9a68c,side:0x6a4a4a,alt:0xd78b57,face:7.2,lv:0,sun:0xffdfae,
   plan:[['street',20],['crates',3],['hop',4,3],['check'],['crates',4],['stairs',6],['hop',4,3.4],['check'],['pend',3],['pad'],['crates',4],['stairs',5],['street',10]]},
  {extra:1,name:'かわらやねの うえ',sub:'うごく あしばと、まわる ぼう',sky:[0x0b3040,0x2f8a86],fog:0x2a7675,top:0x5f8c96,side:0x2c4555,alt:0xe0a04a,face:7.6,lv:1,sun:0xd8fff0,
@@ -260,61 +268,78 @@ const WALLS={
  moon:[0xb9b2e6,0x14122c,`vec2 g=vec2(vL.x+vL.z,vL.y)/1.6;vec2 c=floor(g);float h=fract(sin(dot(c,vec2(12.9,78.2)))*437.5);float d=distance(fract(g),vec2(.5)+.2*vec2(h-.5,fract(h*7.)-.5));float w=.0;diffuseColor.rgb*=1.-.38*smoothstep(.16+h*.2,.1+h*.2,d)+.25*smoothstep(.05,.0,abs(d-.17-h*.2));`]};
 function wallMat(k){const[c,e,code]=WALLS[k],m=lam(c,{emissive:e});
  m.customProgramCacheKey=()=>'wall-'+k;
- m.onBeforeCompile=s=>{s.vertexShader='varying vec3 vL;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvL=position*vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));');
+ m.onBeforeCompile=s=>{s.vertexShader='varying vec3 vL;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nmat4 mm=modelMatrix;\n#ifdef USE_INSTANCING\nmm=modelMatrix*instanceMatrix;\n#endif\nvL=position*vec3(length(mm[0].xyz),length(mm[1].xyz),length(mm[2].xyz));');
   s.fragmentShader='varying vec3 vL;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+code).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=1.-w;')};return m}
 const beamMat=c=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:.28,blending:T.AdditiveBlending,depthWrite:false,fog:false,side:T.DoubleSide});
 const pick=a=>a[random()*a.length|0];
+const STEP=.3, TREAD=1.05;
 function buildMaze(S,si,box,item,lam){
- const N=S.maze.N,kind=S.maze.wall,id=(c,r)=>r*N+c,open=Array.from({length:N*N},()=>[0,0,0,0]);
- const px=c=>(c-(N-1)/2)*CS,pz=r=>-r*CS,ok=(c,r)=>c>=0&&r>=0&&c<N&&r<N;
+ const {cols:N,band:B,bands:K,wall:kind,steps}=S.maze,R=B*K,id=(c,r)=>r*N+c,open=Array.from({length:N*R},()=>[0,0,0,0]);
+ const px=c=>(c-(N-1)/2)*CS,pz=r=>-r*CS,inBand=(b,c,r)=>c>=0&&c<N&&r>=b*B&&r<(b+1)*B;
  const join=(c,r,d)=>{open[id(c,r)][d]=1;open[id(c+DIR[d][0],r+DIR[d][1])][(d+2)%4]=1};
- const seen=new Set([0]),st=[[0,0]];
- while(st.length){const[c,r]=st[st.length-1],o=[0,1,2,3].filter(d=>ok(c+DIR[d][0],r+DIR[d][1])&&!seen.has(id(c+DIR[d][0],r+DIR[d][1])));if(!o.length){st.pop();continue}const d=pick(o);join(c,r,d);const n=[c+DIR[d][0],r+DIR[d][1]];seen.add(id(...n));st.push(n)}
- // 行き止まりをなくして、逃げ道のある輪を作る
- for(let r=0;r<N;r++)for(let c=0;c<N;c++){const o=open[id(c,r)];if(o[0]+o[1]+o[2]+o[3]==1){const q=[0,1,2,3].filter(d=>!o[d]&&ok(c+DIR[d][0],r+DIR[d][1]));if(q.length)join(c,r,pick(q))}}
- for(let i=0;i<N;i++){const c=random()*N|0,r=random()*N|0,q=[0,1,2,3].filter(d=>!open[id(c,r)][d]&&ok(c+DIR[d][0],r+DIR[d][1]));if(q.length)join(c,r,pick(q))}
- const L=N*CS+.6,mid=-(N-1)*CS/2;box(0,0,mid,L+2,1.4,L+2,'plat');
- const wm=wallMat(kind),capM=lam({shoji:0x6b3b2a,hedge:0x57b583,kura:0x2b2f45,cloud:0xfff3ea,moon:0xe6e0ff}[kind]),walls=[],deco=[];
- const wall=(x,z,w,d)=>{const s=box(x,WH,z,w,WH,d,'plat');s.m.material=wm;s.h=14;s.y=s.oy=7;s.fix=WH/2;walls.push(s);
-  const c=new T.Mesh(G.box,capM);c.scale.set(w+.16,.22,d+.16);c.position.set(x,WH+.1,z);world.add(c);
-  if(kind=='hedge')for(let i=0;i<max(w,d)*1.3;i++){const k=random()-.5,q=random()<.5?-1:1;deco.push([[w>d?x+k*w:x+q*.27,.6+random()*3.6,w>d?z+q*.27:z+k*d],[.17,.17,.17],0,pick([0xff9fb8,0xfff3e0,0xffcf5c])])}};
- // 同じ線の壁はつなげて1枚にする
- for(let r=0;r<=N;r++){let a=-1;for(let c=0;c<=N;c++){const w=c<N&&(r==0||r==N||!open[id(c,r)][2]);if(w&&a<0)a=c;if(!w&&a>=0){wall((px(a)+px(c-1))/2,pz(r)+CS/2,(c-a)*CS+.5,.5);a=-1}}}
- for(let c=0;c<=N;c++){let a=-1;for(let r=0;r<=N;r++){const w=r<N&&(c==0||c==N||!open[id(c,r)][3]);if(w&&a<0)a=r;if(!w&&a>=0){wall(px(c)-CS/2,(pz(a)+pz(r-1))/2,.5,(r-a)*CS-.5);a=-1}}}
- const inst=(geo,mat,arr)=>{const m=new T.InstancedMesh(geo,mat,arr.length);arr.forEach((a,i)=>{dummy.position.set(...a[0]);dummy.scale.set(...a[1]);dummy.rotation.set(0,a[2]||0,0);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,new T.Color(a[3]))});m.frustumCulled=false;world.add(m)};
- if(deco.length)inst(G.sph,lam(0xffffff),deco);
- MZ={N,open,px,pz,id,walls,need:S.maze.need,n:0,mid,L,seen:new Set(),warn:0,beat:0,eye:0};
- // 月のかけら:たがいに離して置く
- const spots=[0,N*N-1],cells=[];for(let i=1;i<N*N-1;i++)cells.push(i);const dist=(a,b)=>hypot(a%N-b%N,(a/N|0)-(b/N|0));
- const shards=MZ.shards=[];for(let k=0;k<S.maze.need;k++){let b=null,bd=-1;for(let j=0;j<8;j++){const c=pick(cells.filter(q=>!spots.includes(q))),d=min(...spots.map(q=>dist(q,c)));if(d>bd){bd=d;b=c}}spots.push(b);
-  const g=new T.Group(),m=new T.Mesh(new T.OctahedronGeometry(.5),glowM),be=new T.Mesh(G.cyl,beamMat(0xffe9a0));m.scale.set(.75,1.25,.45);m.position.y=1.2;be.scale.set(.2,16,.2);be.position.y=8;g.add(m,be);g.position.set(px(b%N),0,pz(b/N|0));world.add(g);shards.push({g,m,i:b,got:false})}
- // 顔:スタートから離れたかどに待ち伏せさせる。顔のいるマスを全部さけても、必ずクリアできる配置だけを使う
- const d0=flood(0),turn=c=>{const o=open[c];return o[0]&&o[2]&&!o[1]&&!o[3]||o[1]&&o[3]&&!o[0]&&!o[2]?0:1};
- foes=[];const nest=[];
- for(let tries=0;nest.length<S.maze.foes&&tries<900;tries++){const loose=tries>600,c=pick(cells);if(spots.includes(c)||nest.includes(c)||d0[c]<(loose?3:4)||!loose&&(!turn(c)||nest.some(q=>dist(q,c)<2.2)))continue;
-  const f=flood(0,new Set([...nest,c]));if(spots.every(q=>f[q]>=0))nest.push(c)}
- nest.forEach((c,i)=>foes.push(makeFoe(c,i,i<S.maze.walk)));
- const free=cells.filter(c=>!spots.includes(c)&&!nest.includes(c)).sort(()=>random()-.5),pos=c=>[px(c%N),0,pz(c/N|0)];
- free.slice(0,2).forEach(c=>item(...pos(c),'k'));free.slice(2,6).forEach(c=>item(...pos(c)));const used=free.slice(0,6);
- for(let i=1;i<N*N-1;i++){const c=i%N,r=i/N|0;if(!spots.includes(i)&&!used.includes(i)&&!nest.includes(i))coins.push({x:px(c),y:.85,z:pz(r)});
-  for(const d of[0,1])if(open[i][d])coins.push({x:px(c)+DIR[d][0]*CS/2,y:.85,z:pz(r)-DIR[d][1]*CS/2})}
- // 出口
- const gate=new T.Group(),gx=MZ.gx=px(N-1),gz=MZ.gz=pz(N-1);for(const q of[-1,1]){const p=new T.Mesh(G.cyl,glowM);p.scale.set(.2,3.4,.2);p.position.set(q*1.7,1.7,0);gate.add(p);const o=new T.Mesh(new T.OctahedronGeometry(.45),glowM);o.position.set(q*1.7,3.8,0);gate.add(o)}
- const bar=MZ.bar=new T.Mesh(G.box,new T.MeshBasicMaterial({color:0xff4a3a,transparent:true,opacity:.5}));bar.scale.set(3.2,3.2,.1);bar.position.y=1.6;const beam=MZ.beam=new T.Mesh(G.cyl,beamMat(0x7fffd0));beam.scale.set(1.2,40,1.2);beam.position.y=20;beam.visible=false;gate.add(bar,beam);gate.position.set(gx,0,gz);world.add(gate);
- checks.push({x:px(0),y:0,z:0});goalZ=-1;
+ // 区画ごとに迷路を作り、区画のあいだは1か所の門だけでつなぐ。門の先がチェックポイント
+ const door=b=>b%2?0:N-1,entry=b=>b?door(b-1):0;
+ for(let b=0;b<K;b++){const ok=(c,r)=>inBand(b,c,r),to=(c,r,d)=>[c+DIR[d][0],r+DIR[d][1]],s0=[entry(b),b*B],seen=new Set([id(...s0)]),st=[s0];
+  while(st.length){const[c,r]=st[st.length-1],o=[0,1,2,3].filter(d=>ok(...to(c,r,d))&&!seen.has(id(...to(c,r,d))));if(!o.length){st.pop();continue}const d=pick(o),n=to(c,r,d);join(c,r,d);seen.add(id(...n));st.push(n)}
+  // 行き止まりをなくして、逃げ道のある輪を作る
+  for(let r=b*B;r<(b+1)*B;r++)for(let c=0;c<N;c++){const o=open[id(c,r)];if(o[0]+o[1]+o[2]+o[3]==1){const q=[0,1,2,3].filter(d=>!o[d]&&ok(...to(c,r,d)));if(q.length)join(c,r,pick(q))}}
+  for(let i=0;i<N*.8;i++){const c=random()*N|0,r=b*B+(random()*B|0),q=[0,1,2,3].filter(d=>!open[id(c,r)][d]&&ok(...to(c,r,d)));if(q.length)join(c,r,pick(q))}}
+ for(let b=0;b<K-1;b++)join(door(b),(b+1)*B-1,0);
+ const ec=door(K-1),ex=px(ec),L=R*CS,mid=-(R-1)*CS/2,z1=pz(R-1)-CS/2,zs=z1-1.2,topY=steps*STEP,zt=zs-steps*TREAD;
+ const floor=box(0,0,mid,N*CS+2.6,1.4,L+2.6,'plat'),wm=wallMat(kind),capM=lam({shoji:0x6b3b2a,hedge:0x57b583,kura:0x2b2f45,cloud:0xfff3ea,moon:0xe6e0ff}[kind]),walls=[],wI=[],cI=[],deco=[];
+ // 見た目はまとめて描き、当たり判定だけを1枚ずつ持つ
+ const solid=(x,ty,z,w,h,d)=>{const s={x,y:ty-h/2,z,w,h,d,m:new T.Object3D(),ox:x,oy:ty-h/2,oz:z,dx:0};solids.push(s);return s};
+ const wall=(x,z,w,d)=>{walls.push(solid(x,40,z,w,40,d));wI.push([[x,WH/2,z],[w,WH,d]]);cI.push([[x,WH+.1,z],[w+.16,.22,d+.16]]);
+  if(kind=='hedge')for(let i=0;i<max(w,d)*.7;i++){const k=random()-.5,q=random()<.5?-1:1;deco.push([[w>d?x+k*w:x+q*.27,.6+random()*3.6,w>d?z+q*.27:z+k*d],[.18,.18,.18],0,pick([0xff9fb8,0xfff3e0,0xffcf5c])])}};
+ for(let r=0;r<=R;r++){let a=-1;for(let c=0;c<=N;c++){const w=c<N&&(r==0||r==R&&c!=ec||r>0&&r<R&&!open[id(c,r)][2]);if(w&&a<0)a=c;if(!w&&a>=0){wall((px(a)+px(c-1))/2,pz(r)+CS/2,(c-a)*CS+.5,.5);a=-1}}}
+ for(let c=0;c<=N;c++){let a=-1;for(let r=0;r<=R;r++){const w=r<R&&(c==0||c==N||!open[id(c,r)][3]);if(w&&a<0)a=r;if(!w&&a>=0){wall(px(c)-CS/2,(pz(a)+pz(r-1))/2,.5,(r-a)*CS-.5);a=-1}}}
+ const inst=(geo,mat,arr)=>{const m=new T.InstancedMesh(geo,mat,arr.length);arr.forEach((a,i)=>{dummy.position.set(...a[0]);dummy.scale.set(...a[1]);dummy.rotation.set(0,a[2]||0,0);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);if(a[3]!==undefined)m.setColorAt(i,new T.Color(a[3]))});m.frustumCulled=false;world.add(m);return m};
+ const W=inst(G.box,wm,wI);W.castShadow=W.receiveShadow=true;inst(G.box,capM,cI);if(deco.length)inst(G.low,lam(0xffffff),deco);
+ // ゴールへつづく長い階段
+ const sI=[],post=[],lamp=[];for(let i=0;i<steps;i++){const y=(i+1)*STEP,z=zs-(i+.5)*TREAD;solid(ex,y,z,6.4,1.6,TREAD+.02);sI.push([[ex,y-.8,z],[6.4,1.6,TREAD+.02]]);
+  if(i%5==2)for(const q of[-1,1]){post.push([[ex+q*3,y+1,z],[.09,2,.09]]);lamp.push([[ex+q*3,y+2.15,z],[.27,.34,.27]])}if(i%4==1)coins.push({x:ex,y:y+.85,z})}
+ const pz2=zt-5;solid(ex,topY,pz2,6.4,1.6,10);sI.push([[ex,topY-.8,pz2],[6.4,1.6,10]]);const ST=inst(G.box,floor.m.material,sI);ST.castShadow=ST.receiveShadow=true;inst(G.cyl,wood,post);inst(G.sph,glow,lamp);
+ const len=steps*TREAD+11.4;for(const q of[-1,1])solid(ex+q*3.3,90,z1-len/2,.4,90,len);solid(ex,90,zt-10,7,90,.4);
+ const cps=[];for(let b=1;b<K;b++)cps.push(id(entry(b),b*B));const last=id(ec,R-1),start=0;
+ MZ={N,R,open,px,pz,id,walls,mid,L,zs,zt,topY,ex,cps,shards:[],seen:new Set(),beat:0,eye:0,gx:ex,gz:zt-4.5,near(c){return this.safe.has(c)}};
+ // スタート、チェックポイント、階段の手前は安全地帯。顔は置かない
+ const safe=MZ.safe=new Set();for(const c of[start,...cps,last]){const f=flood(c);f.forEach((v,i)=>{if(v>=0&&v<=1)safe.add(i)})}
+ const turn=c=>{const o=open[c];return !(o[0]&&o[2]&&!o[1]&&!o[3]||o[1]&&o[3]&&!o[0]&&!o[2])},dist=(a,b)=>hypot(a%N-b%N,(a/N|0)-(b/N|0));
+ // 顔:区画ごとに配る。顔のいるマスを全部さけても、必ず次へ進める配置だけを使う
+ foes=[];const nest=[],must=[...cps,last];
+ S.maze.foes.forEach((n,b)=>{const from=id(entry(b),b*B),d0=flood(from);let put=0;for(let q=0;put<n&&q<500;q++){const loose=q>300,c=id(random()*N|0,b*B+(random()*B|0));if(safe.has(c)||nest.includes(c)||d0[c]<(loose?2:3)||!loose&&(!turn(c)||nest.some(k=>dist(k,c)<2.5)))continue;
+  const f=flood(0,new Set([...nest,c]));if(must.every(k=>f[k]>=0)){nest.push(c);put++}}});
+ nest.forEach((c,i)=>foes.push(makeFoe(c,i,i%2==1&&i/2<S.maze.walk)));
+ const pos=c=>[px(c%N),0,pz(c/N|0)];
+ for(let b=0;b<K;b++){const free=[];for(let i=b*B*N;i<(b+1)*B*N;i++)if(i&&!cps.includes(i)&&!nest.includes(i))free.push(i);free.sort(()=>random()-.5);
+  item(...pos(free[0]),'k');item(...pos(free[1]));item(...pos(free[2]));for(const c of free.slice(3,3+free.length*.55)){const[x,,z]=pos(c);coins.push({x,y:.85,z})}}
+ // チェックポイントの旗
+ checks.push({x:px(0),y:0,z:0,c:0});MZ.flags=cps.map(c=>{const[x,,z]=pos(c),g=new T.Group(),off=lam(0x7d86a8),pad=new T.Mesh(G.cyl,lam(0x2fa39a,{emissive:0x0e4a44}));pad.scale.set(1.7,.06,1.7);pad.position.y=.03;const fl=[];
+  for(const q of[-1,1]){const p=new T.Mesh(G.cyl,cream),f=new T.Mesh(G.box,off);p.scale.set(.08,3.4,.08);p.position.set(q*2,1.7,0);f.scale.set(1,.7,.06);f.position.set(q*1.45,2.95,0);g.add(p,f);fl.push(f)}
+  const be=new T.Mesh(G.cyl,beamMat(0x7fffd0));be.scale.set(.3,30,.3);be.position.y=15;g.add(pad,be);g.position.set(x,0,z);world.add(g);checks.push({x,y:0,z,c});return{g,fl,be}});
+ // ゴールの門
+ const gate=new T.Group();for(const q of[-1,1]){const p=new T.Mesh(G.cyl,glowM);p.scale.set(.25,4,.25);p.position.set(q*2,2,0);gate.add(p)}
+ for(let i=0;i<7;i++){const a=i/6,o=new T.Mesh(G.oct||=new T.OctahedronGeometry(1),glowM);o.scale.setScalar(.3+.25*sin(a*PI));o.position.set(-2+4*a,4.2+sin(a*PI)*1.1,0);gate.add(o)}
+ const beam=new T.Mesh(G.cyl,beamMat(0xffe9a0));beam.scale.set(1.3,70,1.3);beam.position.y=35;gate.add(beam);gate.position.set(MZ.gx,topY,MZ.gz);world.add(gate);goalZ=-1;
 }
-const cellOf=(x,z)=>MZ.id(clamp(Math.round(x/CS+(MZ.N-1)/2),0,MZ.N-1),clamp(Math.round(-z/CS),0,MZ.N-1));
-function flood(from,ban){const N=MZ.N,d=Array(N*N).fill(-1),q=[from];d[from]=0;for(let h=0;h<q.length;h++){const i=q[h];for(let k=0;k<4;k++)if(MZ.open[i][k]){const j=i+DIR[k][0]+DIR[k][1]*N;if(d[j]<0&&!(ban&&ban.has(j))){d[j]=d[i]+1;q.push(j)}}}return d}
+// 階段の高さ。迷路の中は0
+const stairY=z=>!MZ||z>=MZ.zs?0:min(MZ.topY,Math.ceil((MZ.zs-z)/TREAD)*STEP);
+const cellOf=(x,z)=>MZ.id(clamp(Math.round(x/CS+(MZ.N-1)/2),0,MZ.N-1),clamp(Math.round(-z/CS),0,MZ.R-1));
+function flood(from,ban){const N=MZ.N,d=Array(N*MZ.R).fill(-1),q=[from];d[from]=0;for(let h=0;h<q.length;h++){const i=q[h];for(let k=0;k<4;k++)if(MZ.open[i][k]){const j=i+DIR[k][0]+DIR[k][1]*N;if(d[j]<0&&!(ban&&ban.has(j))){d[j]=d[i]+1;q.push(j)}}}return d}
 // 線分が壁に当たる位置(0〜1)。当たらなければ1
 function ray(x0,z0,x1,z1,pad=0){let best=1;const dx=x1-x0,dz=z1-z0;for(const w of MZ.walls){let a=0,b=1;const hx=w.w/2+pad,hz=w.d/2+pad;
   if(abs(dx)<1e-6){if(abs(x0-w.x)>hx)continue}else{const p=(w.x-hx-x0)/dx,q=(w.x+hx-x0)/dx;a=max(a,min(p,q));b=min(b,max(p,q))}
   if(abs(dz)<1e-6){if(abs(z0-w.z)>hz)continue}else{const p=(w.z-hz-z0)/dz,q=(w.z+hz-z0)/dz;a=max(a,min(p,q));b=min(b,max(p,q))}
   if(a<=b&&a<best)best=a}return best}
 const los=(a,b)=>ray(a.x,a.z,b.x,b.z)>=1;
-function mazeSpawn(){kine=max(kine,2);const o=MZ.open[0];yaw=o[0]?0:-PI/2;pl.a=yaw;pl.g=solids[0]}
-function mazeGoal(){MZ.seen.add(cellOf(pl.x,pl.z));MZ.warn-=1/60;
- for(const s of MZ.shards)if(!s.got&&hypot(pl.x-s.g.position.x,pl.z-s.g.position.z)<1.5){s.got=true;s.g.visible=false;MZ.n++;SFX.check();const left=MZ.need-MZ.n;say(left?`かけら あと${left}こ`:'でぐちが ひらいた!',1.3);if(!left){MZ.bar.visible=false;MZ.beam.visible=true;SFX.pad()}}
- if(hypot(pl.x-MZ.gx,pl.z-MZ.gz)<1.5){if(MZ.n>=MZ.need)return true;if(MZ.warn<=0){MZ.warn=3;say('かけらが たりない!',1)}}return false}
+function mazeSpawn(){kine=max(kine,2);const o=MZ.open[checks[cp].c];yaw=o[0]?0:o[1]?-PI/2:o[3]?PI/2:PI;pl.a=yaw;pl.g=solids[0];mazeCam.r=undefined}
+function mazeGoal(){const c=cellOf(pl.x,pl.z);if(pl.z>MZ.zs)MZ.seen.add(c);
+ for(let i=cp+1;i<checks.length;i++)if((c/MZ.N|0)>=(checks[i].c/MZ.N|0)&&hypot(pl.x-checks[i].x,pl.z-checks[i].z)<2.6){cp=i;SFX.check();say('チェックポイント!',1.3);for(const f of MZ.flags[i-1].fl)f.material=red;MZ.flags[i-1].be.visible=false;burst(pl.x,pl.y+2,pl.z,18,7)}
+ return abs(pl.z-MZ.gz)<1.3&&pl.y>MZ.topY-.5}
+// チェックポイントからやりなおす
+function retry(){if(!MZ)return start(stage);traps.forEach(b=>scene.remove(b.g));shots.forEach(b=>scene.remove(b.g));traps=[];shots=[];cdT=0;ammo=12;spawn();
+ for(const f of foes){Object.assign(f,{x:MZ.px(f.home%MZ.N),z:MZ.pz(f.home/MZ.N|0),s:'lurk',next:f.home,prev:-1,m:0,wait:0,lost:0,seen:0,stun:0,push:0,slow:0,hop:0,hist:[]});gaze(f);f.a=f.ta}
+ intro=1;mode='play';shake=0;$('out').hidden=true;$('hud').hidden=false;$('touch').classList.add('on');audio();document.activeElement?.blur();lock()}
 
 /* ---------- 待ち伏せする顔 ---------- */
 let foes=[],outF=null,outT=0;
@@ -337,8 +362,8 @@ function foesStep(dt){
  const vx=-sin(yaw),vz=-cos(yaw),D=flood(cellOf(pl.x,pl.z)),base=STAGES[stage].face;let eye=0,near=99;
  for(const f of foes){
   const dx=pl.x-f.x,dz=pl.z-f.z,d=hypot(dx,dz)||.01,vis=d<26&&los(f,pl),front=(-sin(f.a)*dx-cos(f.a)*dz)/d,looking=-(vx*dx+vz*dz)/d;
-  const up=max(0,pl.y-f.y);f.hop-=dt;
-  if(d<1.3&&pl.y>2.1&&!touching(d,up)&&f.hop<=0){f.hop=1.5;f.stun=max(f.stun,1);say('とびこえた!',.9);SFX.bonk()}
+  f.y=1.45+stairY(f.z);const up=max(0,pl.y-f.y);f.hop-=dt;
+  if(d<1.3&&pl.y-f.y>.65&&!touching(d,up)&&f.hop<=0){f.hop=1.5;f.stun=max(f.stun,1);say('とびこえた!',.9);SFX.bonk()}
   near=min(near,d);f.seen=vis&&looking>.6||f.s=='chase'?2.5:f.seen-dt;f.slow-=dt;
   if(f.push>0){const q=min(f.push,34*dt);f.push-=q;rewind(f,q);continue}
   if(f.stun>0){f.stun-=dt;continue}
@@ -355,7 +380,7 @@ function foesStep(dt){
   if(f.m>=1||vis&&d<(front>.2?3.2:1.9)){wake(f);continue}
   if(meet){f.ta=Math.atan2(-dx,-dz)}
   else if(f.s=='back'){const c=cellOf(f.x,f.z);if(c==f.home){if(go(f,MZ.px(c%MZ.N),MZ.pz(c/MZ.N|0),3.2,dt)){f.s='lurk';f.next=c;f.turn=1}}else follow(f,flood(f.home),3.4,dt)}
-  else if(f.walk){if(go(f,MZ.px(f.next%MZ.N),MZ.pz(f.next/MZ.N|0),2,dt)){const c=f.next,o=[0,1,2,3].filter(k=>MZ.open[c][k]).map(k=>c+DIR[k][0]+DIR[k][1]*MZ.N).filter(j=>j>0&&j!=MZ.N*MZ.N-1),q=o.filter(j=>j!=f.prev);f.prev=c;f.next=pick(q.length?q:o.length?o:[c])}}
+  else if(f.walk){if(go(f,MZ.px(f.next%MZ.N),MZ.pz(f.next/MZ.N|0),2,dt)){const c=f.next,o=[0,1,2,3].filter(k=>MZ.open[c][k]).map(k=>c+DIR[k][0]+DIR[k][1]*MZ.N).filter(j=>!MZ.safe.has(j)),q=o.filter(j=>j!=f.prev);f.prev=c;f.next=pick(q.length?q:o.length?o:[c])}}
   else if((f.turn-=dt)<=0)gaze(f);
   f.a+=wrap(f.ta-f.a)*min(1,dt*(meet?6:2.6))}
  MZ.eye=eye;const c=chaser();
@@ -363,31 +388,38 @@ function foesStep(dt){
  if(c)music(dt,hypot(c.x-pl.x,c.z-pl.z)+3);
  else{MZ.beat-=dt;if(MZ.beat<=0){MZ.beat=near<16?lerp(.55,1.3,(near-3)/13):3.2;if(near<16){const v=lerp(.7,.2,(near-3)/13);tone(62,.14,'sine',v,40);tone(54,.16,'sine',v*.8,36,.17)}else tone(pick([147,165,196,220]),1.6,'sine',.05,pick([139,156]))}}
 }
-function out(f){mode='out';outF=f;outT=0;SFX.caught();shake=.7;const r=Math.atan2(f.x-pl.x,f.z-pl.z);f.a=r;clearKeys();if(document.pointerLockElement)document.exitPointerLock()}
-function outStep(dt){outT+=dt;if(outT>1.5&&$('out').hidden){$('hud').hidden=true;$('touch').classList.remove('on');$('or').textContent=`かけら ${MZ.n}/${MZ.need} / ひろった コイン ${got}まい(なくならないよ)`;$('out').hidden=false;$('oa').focus()}}
+function out(f){mode='out';miss++;outF=f;outT=0;SFX.caught();shake=.7;const r=Math.atan2(f.x-pl.x,f.z-pl.z);f.a=r;clearKeys();if(document.pointerLockElement)document.exitPointerLock()}
+function outStep(dt){outT+=dt;if(outT>1.5&&$('out').hidden){$('hud').hidden=true;$('touch').classList.remove('on');$('or').textContent=`ひろった コイン ${got}まい(なくならないよ)`;$('oa').textContent=cp?'チェックポイントから':'もう1かい';$('os').hidden=!cp;$('out').hidden=false;$('oa').focus()}}
 function drawFoes(dt){for(const f of foes){const ch=f.s=='chase',st=f.stun>0,roar=ch&&f.wait>0,grab=mode=='out'&&f===outF;let y=f.y+(ch&&!roar&&!st?abs(sin(t*6+f.ph))*.2:sin(t*1.4+f.ph)*.06);
   let x=f.x,z=f.z,s=FS;if(mode=='win'){y+=winT*winT*9;s*=max(.2,1-winT*.25)}
   f.g.position.set(x,y,z);f.g.scale.setScalar(s*(roar?1.12+sin(t*50)*.03:1));f.g.rotation.set(0,f.a,st?sin(t*9)*.16:ch?sin(t*8)*.1:0);f.bang.visible=roar;
   f.p.m.scale.set(1,st?.5:grab?1.5:roar?1.45:ch?.95+sin(t*14)*.35:f.m>0?.3+f.m*.5:.22,1);
   for(const q of[-1,1]){const p=f.p['p'+q],b=f.p['b'+q];if(st)p.position.set(cos(t*13*q)*.1,sin(t*13*q)*.1,.15);else if(ch||f.m>0)p.position.set(0,-.05,.15);else p.position.set(sin(t*.9+f.ph)*.08,-.02,.15);p.scale.setScalar(ch?.075:.1);b.rotation.z=st?-q*.3:ch?q*.42:q*.08;b.position.y=ch?.57:.68}
   f.g.visible=mode=='out'||mode=='win'||hypot(f.x-cam.position.x,f.z-cam.position.z)>FS+.25}}
-// 縦長の画面でも横の視界がせまくならないようにする
-const mazeFov=a=>clamp(2*Math.atan(Math.tan(33*PI/180)/a)*180/PI,76,94);
-function mazeCam(dt,tall){
- if(mode=='out'){const f=outF,dx=f.x-pl.x,dz=f.z-pl.z,l=hypot(dx,dz)||1,k=clamp(outT/.35,0,1),q=lerp(4.4,2.2,k*k)*(tall>1?1.5:1);cam.position.set(f.x-dx/l*q,1.55+sin(outT*40)*.05*(1-k),f.z-dz/l*q);look.set(f.x,1.5,f.z);return}
- const k=camB*camB*(3-2*camB),a=sin(yaw),b=cos(yaw),full=5.6*min(tall,1.15),r=ray(pl.x,pl.z,pl.x+a*full,pl.z+b*full,.28)*full,far=mazeCam.r=mazeCam.r===undefined||r<mazeCam.r?r:lerp(mazeCam.r,r,1-exp(-6*dt)),d=max(.25,far-.05);
- const sh=min(.75,d*.2);cam.position.set(lerp(0,pl.x+a*d+b*sh,k),lerp(MZ.L*1.05*tall,pl.y*.6+1.95+d*.33,k),lerp(MZ.mid+MZ.L*.45,pl.z+b*d-a*sh,k));
- look.set(lerp(0,pl.x-a*6+b*sh,k),lerp(0,pl.y*.6+1.85,k),lerp(MZ.mid,pl.z-b*6-a*sh,k));hero.visible=k<.9||d>2.5;
+// 横の視界をできるだけ96度にそろえる
+const mazeFov=a=>clamp(2*Math.atan(Math.tan(48*PI/180)/a)*180/PI,74,84);
+function mazeCam(dt){
+ if(mode=='out'){const f=outF,dx=f.x-pl.x,dz=f.z-pl.z,l=hypot(dx,dz)||1,k=clamp(outT/.35,0,1),q=lerp(4.4,2.2,k*k),y=stairY(f.z);cam.position.set(f.x-dx/l*q,y+1.55,f.z-dz/l*q);look.set(f.x,y+1.5,f.z);return}
+ const M=mazeCam;if(M.r===undefined){M.g=pl.gy;M.up=0}
+ const k=camB*camB*(3-2*camB),a=sin(yaw),b=cos(yaw),full=5.6,r=pl.gy>3.5?full:ray(pl.x,pl.z,pl.x+a*full,pl.z+b*full,.28)*full;M.r=M.r===undefined||r<M.r?r:lerp(M.r,r,1-exp(-5*dt));const d=max(.25,M.r-.05);
+ M.g=lerp(M.g,pl.gy,1-exp(-9*dt));M.up=lerp(M.up,pl.z<MZ.zs+3&&pl.z>MZ.zt?b*1.5:0,1-exp(-3*dt)); // 階段では上り下りの先を見る
+ const sh=min(.75,d*.2),y=M.g+(pl.y-pl.gy)*.55;
+ cam.position.set(lerp(pl.x+4,pl.x+a*d+b*sh,k),lerp(pl.y+3.4,y+1.95+d*.33,k),lerp(pl.z-7.5,pl.z+b*d-a*sh,k));
+ look.set(lerp(pl.x-1,pl.x-a*6+b*sh,k),lerp(pl.y+1.2,y+1.85+M.up,k),lerp(pl.z+8,pl.z-b*6-a*sh,k));hero.visible=k<.9||d>1.7;
  const S=STAGES[stage];scene.fog.near=lerp(200,S.maze.fog[0],k);scene.fog.far=lerp(400,S.maze.fog[1],k)}
 let mapN=0;const mc=$('map').getContext('2d');
-function drawMap(){if(mapN++%4)return;const N=MZ.N,q=264/N,X=x=>(x/CS+N/2)*q,Y=z=>264-(-z/CS+.5)*q;mc.clearRect(0,0,264,264);
- for(const i of MZ.seen){const c=i%N,r=i/N|0;mc.fillStyle='#5a5f8c';mc.fillRect(c*q,264-(r+1)*q,q,q)}
- mc.strokeStyle='#fff8e4';mc.lineWidth=4;mc.beginPath();for(const i of MZ.seen){const c=i%N,r=i/N|0,x=c*q,y=264-(r+1)*q,o=MZ.open[i];if(!o[0]){mc.moveTo(x,y);mc.lineTo(x+q,y)}if(!o[2]){mc.moveTo(x,y+q);mc.lineTo(x+q,y+q)}if(!o[1]){mc.moveTo(x+q,y);mc.lineTo(x+q,y+q)}if(!o[3]){mc.moveTo(x,y);mc.lineTo(x,y+q)}}mc.stroke();
- const dot=(x,z,r,c)=>{mc.fillStyle=c;mc.beginPath();mc.arc(X(x),Y(z),r,0,7);mc.fill()};
- for(const s of MZ.shards)if(!s.got)dot(s.g.position.x,s.g.position.z,6,'#ffd95a');
- mc.fillStyle=MZ.n>=MZ.need?'#7fe0c0':'#ff5a3c';mc.fillRect(X(MZ.gx)-8,Y(MZ.gz)-8,16,16);
- for(const f of foes)if(f.seen>0){dot(f.x,f.z,11,f.s=='chase'?'#ff5a3c':'#f6e3a1');dot(f.x-.5,f.z-.2,3,'#14162b');dot(f.x+.5,f.z-.2,3,'#14162b')}
- mc.save();mc.translate(X(pl.x),Y(pl.z));mc.rotate(-yaw);mc.fillStyle='#ff6b52';mc.strokeStyle='#fff';mc.lineWidth=3;mc.beginPath();mc.moveTo(0,-13);mc.lineTo(9,9);mc.lineTo(-9,9);mc.closePath();mc.fill();mc.stroke();mc.restore()}
+function drawMap(){if(mapN++%4)return;const N=MZ.N,q=264/9,cx=pl.x/CS+N/2,cy=-pl.z/CS+.5,X=x=>132+(x/CS+N/2-cx)*q,Y=z=>132-(-z/CS+.5-cy)*q;mc.clearRect(0,0,264,264);
+ // 自分を中心に、まわり9マスぶんを映す
+ const near=[];for(const i of MZ.seen){const x=132+(i%N-cx)*q,y=132-((i/N|0)+1-cy)*q;if(x>-q&&x<264&&y>-q&&y<264)near.push([MZ.open[i],x,y,i])}
+ mc.fillStyle='#5a5f8c';for(const[,x,y]of near)mc.fillRect(x,y,q+.5,q+.5);
+ mc.strokeStyle='#fff8e4';mc.lineWidth=4;mc.beginPath();for(const[o,x,y,i]of near){if(!o[0]&&!(i==N*MZ.R-N+Math.round(MZ.ex/CS+(N-1)/2))){mc.moveTo(x,y);mc.lineTo(x+q,y)}if(!o[2]){mc.moveTo(x,y+q);mc.lineTo(x+q,y+q)}if(!o[1]){mc.moveTo(x+q,y);mc.lineTo(x+q,y+q)}if(!o[3]){mc.moveTo(x,y);mc.lineTo(x,y+q)}}mc.stroke();
+ const dot=(x,y,r,c)=>{mc.fillStyle=c;mc.beginPath();mc.arc(x,y,r,0,7);mc.fill()},edge=v=>clamp(v,14,250);
+ // つぎの目的地は、遠くても地図のはしに出す
+ const nx=checks[cp+1];if(nx)dot(edge(X(nx.x)),edge(Y(nx.z)),11,'#7fe0c0');else{const x=edge(X(MZ.gx)),y=edge(Y(MZ.gz));mc.fillStyle='#ffd95a';mc.beginPath();mc.moveTo(x,y-14);mc.lineTo(x+13,y);mc.lineTo(x,y+14);mc.lineTo(x-13,y);mc.fill()}
+ for(const f of foes)if(f.seen>0){const x=X(f.x),y=Y(f.z);dot(x,y,11,f.s=='chase'?'#ff5a3c':'#f6e3a1');dot(x-4,y-1,2.5,'#14162b');dot(x+4,y-1,2.5,'#14162b')}
+ mc.save();mc.translate(132,132);mc.rotate(-yaw);mc.fillStyle='#ff6b52';mc.strokeStyle='#fff';mc.lineWidth=3;mc.beginPath();mc.moveTo(0,-13);mc.lineTo(9,9);mc.lineTo(-9,9);mc.closePath();mc.fill();mc.stroke();mc.restore()}
+
+
 
 const dango=[lam(0xf58fa9),lam(0xfff6de),lam(0x8fca68)];
 function makeKine(){const g=new T.Group(),h=new T.Mesh(G.cyl,cream),s=new T.Mesh(G.cyl,wood);h.scale.set(.3,1.1,.3);h.rotation.z=PI/2;h.position.y=.45;s.scale.set(.08,1.3,.08);s.position.y=-.2;g.add(h,s);return g}
@@ -436,7 +468,7 @@ function music(dt,d){nextBeat-=dt;if(nextBeat>0)return;const b=beat++%16;nextBea
 /* ---------- 進行 ---------- */
 let mode='title',t=0,time=0,intro=0,freeze=0,miss=0,nd=0,kine=0,cp=0,shake=0,stun=0,winT=0,camB=1,msgT=0;
 const pl={x:0,y:0,z:0,vx:0,vy:0,vz:0,g:null,gy:0,coy:0,buf:0,jumps:0,st:1,knock:0,a:0,run:0,inv:0,tired:0}, fc={x:0,y:3,z:20};
-let shots=[];const key={},joy={x:0,y:0,id:null},best=JSON.parse(localStorage.tkBest3||'[]');
+let shots=[];const key={},joy={x:0,y:0,id:null},oldBest=JSON.parse(localStorage.tkBest3||'[]'),best=JSON.parse(localStorage.tkBest4||'null')||oldBest.map((v,i)=>i<5?null:v);
 const say=(s,d=1.2)=>{$('msg').textContent=s;$('msg').style.opacity=1;msgT=d};
 const fmt=s=>`${s/60|0}:${(s%60).toFixed(1).padStart(4,'0')}`;
 function start(n){audio();build(n);got=0;cdT=0;ammo=12;traps.forEach(b=>scene.remove(b.g));traps=[];resetWorld();time=miss=nd=0;kine=1;cp=0;winT=0;shots.forEach(s=>scene.remove(s.g));shots=[];spawn();intro=MZ?1.8:3;freeze=0;mode='play';camB=MZ?1:0;mazeCam.r=undefined;fs=FR;face.scale.setScalar(fs);if(MZ){say('かおと めを あわせるな!',2);lock()}hud();$('hud').classList.toggle('maze',!!MZ);$('map').hidden=!MZ;
@@ -445,12 +477,12 @@ function spawn(){const c=checks[cp];Object.assign(pl,{x:c.x||0,y:c.y,z:c.z,vx:0,
 function lose(s){miss++;resetWorld();spawn();freeze=1.1;shake=.5;say(s,1.1)}
 function titleMode(){mode='title';fs=FR;build(5);face.visible=true;$('out').hidden=true;purse();traps.forEach(b=>scene.remove(b.g));traps=[];shots.forEach(b=>scene.remove(b.g));shots=[];resetWorld();$('hud').hidden=true;$('pause').hidden=$('clear').hidden=true;$('title').hidden=false;$('touch').classList.remove('on');face.scale.setScalar(FR);
  pl.x=-1.2;pl.y=pl.gy=0;pl.z=-2;pl.a=PI*.93;fc.x=-3.6;fc.y=3.5;fc.z=6;
- const done=best.slice(0,5).filter(Boolean).length,mk=(s,i)=>{const b=document.createElement('button');b.className='btn'+(i==min(done,4)?' go':'');b.disabled=!s.extra&&i>0&&!best[i-1]&&!best[i];
+ const clr=i=>best[i]||oldBest[i],done=[0,1,2,3,4].filter(clr).length,mk=(s,i)=>{const b=document.createElement('button');b.className='btn'+(i==min(done,4)?' go':'');b.disabled=!s.extra&&i>0&&!clr(i-1)&&!clr(i);
   b.append(s.extra?s.name:`${i+1}. ${s.name}`);const m=document.createElement('small');m.textContent=b.disabled?'まえの めいろを クリアすると あそべる':best[i]?`ベスト ${fmt(best[i])}`:s.sub;b.append(m);b.onclick=()=>start(i);return b};
  $('stages').replaceChildren(...STAGES.slice(0,5).map(mk));$('extras').replaceChildren(...STAGES.slice(5).map((s,i)=>mk(s,i+5)))}
 function pause(on){if(on&&mode=='play'){mode='pause';$('pause').hidden=false;if(document.pointerLockElement)document.exitPointerLock();$('pr').focus()}else if(!on&&mode=='pause'){mode='play';$('pause').hidden=true;audio();document.activeElement?.blur();lock()}}
-function win(){mode='win';if(document.pointerLockElement)document.exitPointerLock();winT=0;SFX.win();const rec=!best[stage]||time<best[stage];addCoin(30);if(rec){best[stage]=time;localStorage.tkBest3=JSON.stringify(best)}
- const last=stage==4||!!STAGES[stage].extra;say(MZ?'だっしゅつ せいこう!':'にげきった!',2);$('ct').textContent=stage==4?'つきは そらへ かえった':MZ?'だっしゅつ せいこう!':'にげきった!';$('cr').textContent=`タイム ${fmt(time)}${rec?'(しんきろく)':''}${MZ?'':` / ミス ${miss}かい`} / コイン +${got}(クリアボーナス30)`;$('cn').hidden=last}
+function win(){mode='win';if(document.pointerLockElement)document.exitPointerLock();winT=0;SFX.win();const rec=!best[stage]||time<best[stage];addCoin(30);if(rec){best[stage]=time;localStorage.tkBest4=JSON.stringify(best)}
+ const last=stage==4||!!STAGES[stage].extra;say(MZ?'だっしゅつ せいこう!':'にげきった!',2);$('ct').textContent=stage==4?'つきは そらへ かえった':MZ?'だっしゅつ せいこう!':'にげきった!';$('cr').textContent=`タイム ${fmt(time)}${rec?'(しんきろく)':''} / ${MZ?'アウト':'ミス'} ${miss}かい / コイン +${got}(クリアボーナス30)`;$('cn').hidden=last}
 function jump(){pl.buf=.13}
 /* ---------- 武器とおみせ ---------- */
 let got=0,cdT=0,ammo=12,traps=[],slowT=0,push=0,atkT=0,swing=0,hist=[],fs=FR,parts=[];
@@ -477,7 +509,7 @@ const hold=new T.Group();H.a1.add(hold);
 function holdWeapon(){hold.clear();const g=WPN[eq].mk();hold.add(g);hold.position.set(0,-.47,0);g.scale.setScalar([.6,.7,.9,1,.9][eq]);g.rotation.x=eq==2||eq==4?PI:-PI/2;if(eq==2||eq==4)g.rotation.y=PI;g.traverse(o=>o.castShadow=true)}
 function equip(i){if(!own.includes(i)||i==eq)return;eq=i;cdT=max(cdT,.4);ammo=min(ammo,12);save();holdWeapon();if(mode=='play')say(WPN[i].n,.6)}
 function cycle(){equip(own[(own.indexOf(eq)+1)%own.length])}
-function hud(){$('coin').textContent=`コイン ${wallet}`;$('shard').textContent=MZ?`かけら ${MZ.n}/${MZ.need}`:'';
+function hud(){$('coin').textContent=`コイン ${wallet}`;$('shard').textContent=MZ?`チェック ${cp}/${checks.length-1}`:'';
  const w=WPN[eq],x=eq==0?` ×${kine}`:eq==2?(ammo>0?` ${ammo}こ`:' じゅんびちゅう'):cdT>0?` ${Math.ceil(cdT)}びょう`:' つかえる',l=w.n+x;if($('kine').textContent!=l)$('kine').textContent=l;if($('te').textContent!=w.n)$('te').textContent=w.n}
 function holdPose(dt){atkT-=dt;swing=max(0,swing-dt*3.4);const a=H.a1;if(swing>0&&eq==3){a.rotation.x=2.6-swing*2.4;a.rotation.z=1.2-swing*2.2}else if(eq==2||eq==4){a.rotation.x=1.5;a.rotation.z=.1}else if(eq==3)a.rotation.x=.75+a.rotation.x*.15;else if(swing>0)a.rotation.x=swing*2.6;
  hold.visible=eq!=0||kine>0||mode=='title';drawCoins();if(MZ)for(const s of MZ.shards)s.m.rotation.y=t*2;
@@ -544,7 +576,7 @@ function step(dt){
  for(const s of spins){const dx=pl.x-s.x,dz=pl.z-s.z,r=hypot(dx,dz);if(r<4.5&&pl.y<s.y+.2&&pl.y>s.y-1.5){const d=abs(dx*sin(s.a)+dz*cos(s.a));if(d<.5||r<.75)hit(dx/(r||1)*5,6)}}
  for(const p of pends){const lx=sin(p.a)*6,ly=p.y-cos(p.a)*6;if(hypot(pl.x-lx,(pl.y+.9-ly)*.8,pl.z-p.z)<1.4)hit((pl.x<lx?-1:1)*5,5)}
  for(const i of items)if(!i.got&&hypot(pl.x-i.g.position.x,pl.y+1-i.y,pl.z-i.g.position.z)<1.35){i.got=true;if(i.kind=='d'){nd++;pl.st=min(1,pl.st+.22)}else{kine++;say('きねをゲット!',1.1)}SFX.eat()}
- for(let i=cp+1;i<checks.length;i++)if(pl.z<checks[i].z&&pl.y>checks[i].y-1){cp=i;SFX.check();if(msgT<=0)say('チェックポイント',.9)}
+ if(!MZ)for(let i=cp+1;i<checks.length;i++)if(pl.z<checks[i].z&&pl.y>checks[i].y-1){cp=i;SFX.check();if(msgT<=0)say('チェックポイント',.9)}
  // 顔
  updateCoins();
  if(MZ){foesStep(dt);if(mode!='play')return;updateShots(dt);if(mazeGoal())win();return}
@@ -581,6 +613,10 @@ function move(dt,ix,iz){
 
 /* ---------- 見た目の更新 ---------- */
 const look=V(),cp1=V();let quality=1;
+function view(){const W=innerWidth,H=innerHeight,k=[W,H,mode=='title',document.body.className.includes('touch')].join();if(view.k==k)return view.p;view.k=k;const t=W<H&&mode!='title',D=document.documentElement;
+ const st=parseFloat(getComputedStyle(D).getPropertyValue('--st'))||0;let p={x:0,y:0,w:W,h:H};
+ if(t){const h=Math.round(min(W*.75,document.body.classList.contains('touch')?H*.5:H-st-240));p={x:0,y:Math.round(st+(W<600?92:104)),w:W,h}}
+ document.body.classList.toggle('tall',t);D.style.setProperty('--vt',p.y+'px');D.style.setProperty('--vh',p.h+'px');Object.assign($('c').style,{left:0,top:p.y+'px',width:p.w+'px',height:p.h+'px'});return view.p=p}
 function draw(dt){
  const spd=hypot(pl.vx,pl.vz),air=!pl.g&&mode!='title',gap=gp();
  hero.position.set(pl.x,pl.y,pl.z);hero.rotation.y=mode=='win'?t*5:atkT>0?(MZ?(aim?Math.atan2(pl.x-aim.x,pl.z-aim.z):yaw):Math.atan2(pl.x-fc.x,pl.z-fc.z)):pl.a;hero.rotation.x=pl.knock>0?.5:-spd*.018;
@@ -595,19 +631,19 @@ function draw(dt){
  const mood=mode=='title'?.9:chomp;F.m.scale.set(1,mood,1);
  for(const s of[-1,1]){const p=F['p'+s];if(stun>0)p.position.set(cos(t*13*s)*.1,sin(t*13*s)*.1,.15);else p.position.set(clamp((fc.x-pl.x)*.04,-.09,.09),clamp((pl.y+1-fc.y)*.05,-.11,.1),.15);F['b'+s].rotation.z=stun>0?-s*.3:s*.38;F['b'+s].position.y=.62-close*.04}
  // カメラ
- const W=innerWidth,Hh=innerHeight,tall=W/Hh<1?1.35:1;
+ const P=view(),W=P.w,Hh=P.h,tall=W/Hh<1?1.35:1;
  if(mode=='title'){look.set(W/Hh<1?-2:1.1,2.5,0);cam.position.set(W/Hh<1?-1.6:.4+sin(t*.3)*.4,2.3,-9.5*tall)}
- else if(MZ){mazeCam(dt,tall);drawFoes(dt)}
+ else if(MZ){mazeCam(dt);drawFoes(dt)}
  else{const back=clamp(gap-4.6,4.3,9)*tall,k=camB*camB*(3-2*camB),base=air?lerp(pl.gy,pl.y,.55):pl.y;
   draw.y=draw.y===undefined||abs(draw.y-base)>14||freeze>0?base:lerp(draw.y,base,1-exp(-9*dt));
   cp1.set(pl.x*.65*(k)+lerp(5,0,k),draw.y+lerp(2.2,4.9,k),pl.z+lerp(-9,back,k));cam.position.copy(cp1);look.set(pl.x*.75,draw.y+lerp(4,1,k),pl.z+lerp(6,-7,k))}
- if(!calm&&mode=='play'){const q=shake*.5+(stun<=0&&!intro?close*close*.07:0);cam.position.x+=(random()-.5)*q;cam.position.y+=(random()-.5)*q}shake=max(0,shake-dt*1.6);
- cam.lookAt(look);cam.fov+=((mode=='out'?58:(MZ?mazeFov(W/Hh)+(pl.dash?5:0):pl.dash?70:62))-cam.fov)*min(1,dt*6);cam.aspect=W/Hh;cam.updateProjectionMatrix();
+ if(!calm&&mode=='play'){const q=MZ?shake*.16:shake*.5+(stun<=0&&!intro?close*close*.07:0);cam.position.x+=(random()-.5)*q;cam.position.y+=(random()-.5)*q}shake=max(0,shake-dt*1.6);
+ cam.lookAt(look);cam.fov+=((mode=='out'?58:(MZ?mazeFov(W/Hh):pl.dash?70:62))-cam.fov)*min(1,dt*6);cam.aspect=W/Hh;cam.updateProjectionMatrix();
  const c=mode=='title'?V(0,0,0):pl;const sxx=c.x*(MZ?1:.3);sun.target.position.set(sxx,c.y,c.z-6);sun.position.set(sxx-14,c.y+30,c.z+6);
  // HUD
  if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').style.opacity=0}
  const play=mode!='title';
- if(play){$('time').textContent=fmt(time);$('miss').textContent=MZ?'':`ミス ${miss}`;hud();$('gap').textContent=mode=='win'?'バイバイ!':stun>0||MZ&&chaser()?.stun>0?'クラクラちゅう':`うしろ ${max(0,gap-FR).toFixed(0)}メートル`;
+ if(play){$('time').textContent=fmt(time);$('miss').textContent=`${MZ?'アウト':'ミス'} ${miss}`;hud();$('gap').textContent=mode=='win'?'バイバイ!':stun>0||MZ&&chaser()?.stun>0?'クラクラちゅう':`うしろ ${max(0,gap-FR).toFixed(0)}メートル`;
   $('sta').style.transform=`scaleX(${clamp(pl.st,0,1)})`;$('sta').style.background=pl.tired?'var(--verm)':'var(--mint)';const g=z=>clamp((3-z)/(3-goalZ),0,1)*100+'%';$('pp').style.left=g(pl.z);$('pf').style.left=g(fc.z);
   $('hud').classList.toggle('near',gap<10&&mode=='play');$('danger').style.opacity=mode=='play'&&!intro?clamp(1-(gap-4)/8,0,.85):0}
  if(MZ){$('eye').hidden=!(MZ.eye>.03&&mode=='play'&&!chaser());$('eye').firstElementChild.style.transform=`scaleX(${MZ.eye})`;if(mode=='play'&&!chaser())$('danger').style.opacity=MZ.eye*.6}else $('eye').hidden=true;
@@ -617,7 +653,7 @@ function draw(dt){
  face.visible=!MZ&&(fc.z-FR>cam.position.z+.3||mode=='title'||mode=='win'||camB<.6);if(mode=='out')hero.visible=false;sky.position.copy(cam.position);renderer.render(scene,cam);
  // うしろを映すミラー
  const mir=play&&(!MZ||mode=='play'&&!!chaser());$('mirror').style.visibility=mir?'':'hidden';if(MZ&&play)drawMap();
- if(mir){const m=$('mirror'),b=m.getBoundingClientRect(),x=b.left+4,w=b.width-8,h=b.height-8,yy=Hh-b.bottom+4;face.visible=!MZ;
+ if(mir){const m=$('mirror'),b=m.getBoundingClientRect(),x=b.left+4-P.x,w=b.width-8,h=b.height-8,yy=Hh-(b.bottom-P.y)+4;face.visible=!MZ;
   rear.position.set(pl.x*.8,pl.y+2.6,pl.z-4.5);rear.lookAt(lerp(pl.x,fc.x,.5),pl.y+2.1,pl.z+6);if(MZ){const a=sin(yaw),b=cos(yaw);hero.visible=false;for(const f of foes)f.g.visible=true;rear.position.set(pl.x,pl.y+2.1,pl.z);rear.lookAt(pl.x+a*6,pl.y+1.8,pl.z+b*6)}rear.aspect=w/h;rear.updateProjectionMatrix();sky.position.copy(rear.position);
   renderer.setScissorTest(true);renderer.setScissor(x,yy,w,h);renderer.setViewport(x,yy,w,h);renderer.clear();const au=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;renderer.render(scene,rear);renderer.shadowMap.autoUpdate=au;hero.visible=true}
 }
@@ -636,7 +672,7 @@ addEventListener('blur',()=>{clearKeys();pause(true)});document.addEventListener
 addEventListener('contextmenu',e=>e.preventDefault());
 function mute(){muted=!muted;localStorage.tkMute=muted?'1':'0';audio();muteLabel()}
 const muteLabel=()=>$('bm').textContent=muted?'おと なし':'おと あり';muteLabel();
-$('bm').onclick=()=>{mute();$('bm').blur()};$('bp').onclick=()=>pause(true);$('pr').onclick=()=>pause(false);$('pq').onclick=$('cq').onclick=titleMode;$('cn').onclick=()=>start(stage+1);$('ca').onclick=$('oa').onclick=()=>start(stage);$('oq').onclick=titleMode;
+$('bm').onclick=()=>{mute();$('bm').blur()};$('bp').onclick=()=>pause(true);$('pr').onclick=()=>pause(false);$('pq').onclick=$('cq').onclick=titleMode;$('cn').onclick=()=>start(stage+1);$('ca').onclick=$('os').onclick=()=>start(stage);$('oa').onclick=retry;$('oq').onclick=titleMode;
 if(matchMedia('(pointer: coarse)').matches)document.body.classList.add('touch');
 addEventListener('pointerdown',e=>{if(e.pointerType=='touch')document.body.classList.add('touch')});
 const st=$('stick'),kn=st.firstElementChild;
@@ -657,7 +693,7 @@ function lock(){if(!MZ||document.body.classList.contains('touch')||document.poin
 let wasLock=false;document.addEventListener('pointerlockchange',()=>{const on=!!document.pointerLockElement;if(wasLock&&!on&&mode=='play')pause(true);wasLock=on});
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement&&mode=='play')yaw-=clamp(e.movementX,-200,200)*.0028});
 document.addEventListener('mousedown',e=>{if(document.pointerLockElement&&e.button==0){key.fire=1;key.fireId=undefined;attack()}});
-let drag=null;const cv=$('c');
+let drag=null;const cv=$('look');
 cv.addEventListener('pointerdown',e=>{if(document.pointerLockElement)return;drag={id:e.pointerId,x:e.clientX,d:0};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const d=e.clientX-drag.x;drag.x=e.clientX;drag.d+=abs(d);if(MZ&&mode=='play')yaw-=d*(e.pointerType=='touch'?.0085:.007)});
 cv.addEventListener('pointerup',e=>{if(drag&&drag.id===e.pointerId){if(drag.d<6&&e.pointerType=='mouse')attack();drag=null}});
